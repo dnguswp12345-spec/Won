@@ -42,14 +42,16 @@ bool MaterialPixelShader::LoadPixelShader(const char* entryName, const char* fil
     flag = D3DCOMPILE_DEBUG;
 #endif
 
-    ID3D10Blob* errorBlob = nullptr;
+    ComPtr<ID3DBlob> errorBlob = nullptr;
 
-    if (FAILED(D3DCompileFromFile(fullPath.c_str(), nullptr, D3D_COMPILE_STANDARD_FILE_INCLUDE, entryName, "ps_5_0", flag, 0, _psBlob.GetAddressOf(), &errorBlob)))
+    if (FAILED(D3DCompileFromFile(fullPath.c_str(), nullptr, D3D_COMPILE_STANDARD_FILE_INCLUDE, entryName, "ps_5_0", flag, 0, _psBlob.GetAddressOf(), errorBlob.GetAddressOf())))
     {
 #ifdef _DEBUG
-        char errorText[255] = {};
-        strcpy_s(errorText, (const char*)errorBlob->GetBufferPointer());
-        LogManager::Instance().Debug(errorText);
+        if (errorBlob)
+        {
+            std::string errorText((const char*)errorBlob->GetBufferPointer(), errorBlob->GetBufferSize());
+            LogManager::Instance().Debug(errorText);
+        }
 #endif
         return false;
     }
