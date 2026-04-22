@@ -126,6 +126,9 @@
     <ClInclude Include="Common\Vector4D.h">
       <Filter>Common</Filter>
     </ClInclude>
+    <ClInclude Include="Common\Vector2D_Test.h">
+      <Filter>Common</Filter>
+    </ClInclude>
     <ClInclude Include="Common\EngineMath.h">
       <Filter>Common</Filter>
     </ClInclude>
@@ -375,6 +378,9 @@
       <Filter>Common</Filter>
     </ClCompile>
     <ClCompile Include="Common\Vector4D.cpp">
+      <Filter>Common</Filter>
+    </ClCompile>
+    <ClCompile Include="Common\Vector2D_Test.cpp">
       <Filter>Common</Filter>
     </ClCompile>
     <ClCompile Include="Common\Matrix.cpp">

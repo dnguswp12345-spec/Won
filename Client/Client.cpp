@@ -5,6 +5,7 @@
 #include "pch.h"
 #include "framework.h"
 #include "Client.h"
+#include "Common/Vector2D_Test.h"
 #include "Object/TestObject.h"
 #include "Core/ObjectPool.h"
 #include "Core/MemoryPool.h"
@@ -51,6 +52,11 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
     //}
 
     GameEngine::Instance().Init(hInstance, L"ProjectK6");
+
+#ifdef _DEBUG
+    RunVector2DTests();
+#endif
+
     GameEngine::Instance().Destroy();
 
     //TEST
