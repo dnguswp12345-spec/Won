@@ -15,11 +15,5 @@ public:
     virtual void Render(float deltaTime) override;
 
     virtual void Destroy() override;
-
-private:
-    void MoveRight(float deltaTime);
-    void MoveLeft(float deltaTime);
-    void ScaleRight(float deltaTime);
-    void ScaleLeft(float deltaTime);
 };
 
