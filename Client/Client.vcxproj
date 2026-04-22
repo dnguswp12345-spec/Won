@@ -309,6 +309,7 @@
     <ClInclude Include="Common\Vector2D.h" />
     <ClInclude Include="Common\Vector3D.h" />
     <ClInclude Include="Common\Vector4D.h" />
+    <ClInclude Include="Common\Vector2D_Test.h" />
     <ClInclude Include="Component\AABBCollisionComponent.h" />
     <ClInclude Include="Component\ActorComponent.h" />
     <ClInclude Include="Component\CameraComponent.h" />
@@ -396,6 +397,7 @@
     <ClCompile Include="Common\Vector2D.cpp" />
     <ClCompile Include="Common\Vector3D.cpp" />
     <ClCompile Include="Common\Vector4D.cpp" />
+    <ClCompile Include="Common\Vector2D_Test.cpp" />
     <ClCompile Include="Component\AABBCollisionComponent.cpp" />
     <ClCompile Include="Component\ActorComponent.cpp" />
     <ClCompile Include="Component\CameraComponent.cpp" />
