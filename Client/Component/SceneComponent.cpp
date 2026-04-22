@@ -16,7 +16,7 @@ bool SceneComponent::Init(int32 id, const std::string& name, Ptr<class Actor> ow
 {
     Component::Init(id, name, owner);
 
-    _transformCBuffer = ShaderManager::Instance().FindCBuffer<TranformCBuffer>("Transform");
+    _transformCBuffer = ShaderManager::Instance().FindCBuffer<TransformCBuffer>("Transform");
 
 
     //그려야 할 얘들만 랜더매니저에 넣을꺼에요.

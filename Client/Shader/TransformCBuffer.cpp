@@ -1,13 +1,13 @@
 #include "pch.h"
-#include "TranformCBuffer.h"
+#include "TransformCBuffer.h"
 
-TranformCBuffer::TranformCBuffer()
+TransformCBuffer::TransformCBuffer()
 {}
 
-TranformCBuffer::~TranformCBuffer()
+TransformCBuffer::~TransformCBuffer()
 {}
 
-void TranformCBuffer::Update()
+void TransformCBuffer::Update()
 {
     _data._wv = _data._world * _data._view;
     _data._wvp = _data._wv * _data._proj;

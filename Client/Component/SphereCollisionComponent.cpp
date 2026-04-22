@@ -22,9 +22,6 @@ bool SphereCollisionComponent::Init(int32 id, const std::string & name, Ptr<clas
 {
     CollisionComponent::Init(id, name, owner);
 
-#if _DEBUG
-    _mesh = MESH_MANAGER->FindMesh("FrameSphere");
-#endif // _DEBUG
 
     return true;
 }

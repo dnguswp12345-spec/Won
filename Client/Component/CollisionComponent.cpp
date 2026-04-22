@@ -7,9 +7,10 @@
 #include "World/Level.h"
 
 #include "Shader/ShaderManager.h"
-#include "Shader/TranformCBuffer.h"
+#include "Shader/TransformCBuffer.h"
 #include "Shader/ColorCBuffer.h"
 #include "Core/Mesh.h"
+#include "Core/MeshManager.h"
 
 CollisionComponent::CollisionComponent()
 {
@@ -90,8 +91,20 @@ bool CollisionComponent::Init(int32 id, const std::string& name, Ptr<class Actor
 
 #if _DEBUG
     _shader = ShaderManager::Instance().FindShader("FrameMeshShader");
-    _transformCBuffer = ShaderManager::Instance().FindCBuffer<TranformCBuffer>("Transform");
     _colorCBuffer = ShaderManager::Instance().FindCBuffer<ColorCBuffer>("Color");
+
+    switch (_shape)
+    {
+    case eCollisionShape::AABB:
+    case eCollisionShape::OBB:
+        _mesh = MESH_MANAGER->FindMesh("frameRect");
+        break;
+    case eCollisionShape::Sphere:
+        _mesh = MESH_MANAGER->FindMesh("FrameSphere");
+        break;
+    default:
+        break;
+    }
 #endif // _DEBUG
 
     return true;

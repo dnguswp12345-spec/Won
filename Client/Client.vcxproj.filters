@@ -192,7 +192,7 @@
     <ClInclude Include="Shader\CBuffer.h">
       <Filter>Shader\ConstantBuffer</Filter>
     </ClInclude>
-    <ClInclude Include="Shader\TranformCBuffer.h">
+    <ClInclude Include="Shader\TransformCBuffer.h">
       <Filter>Shader\ConstantBuffer</Filter>
     </ClInclude>
     <ClInclude Include="Shader\CBufferData.h">
@@ -428,7 +428,7 @@
     <ClCompile Include="Shader\CBuffer.cpp">
       <Filter>Shader\ConstantBuffer</Filter>
     </ClCompile>
-    <ClCompile Include="Shader\TranformCBuffer.cpp">
+    <ClCompile Include="Shader\TransformCBuffer.cpp">
       <Filter>Shader\ConstantBuffer</Filter>
     </ClCompile>
     <ClCompile Include="Component\Component.cpp">

@@ -1,7 +1,7 @@
 #pragma once
 #include "Common/Singleton.h"
 #include "Shader.h"
-#include "TranformCBuffer.h"
+#include "TransformCBuffer.h"
 #include <unordered_map>
 
 class ShaderManager : public Singleton<ShaderManager>
