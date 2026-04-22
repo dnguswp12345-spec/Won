@@ -63,9 +63,9 @@ bool ShaderManager::Init()
     }
 
 
-    if (false == CreateCBuffer<TranformCBuffer>("Transform", sizeof(FTransformCBufferData), 0, SHADER_TYPE::VERTEX))
+    if (false == CreateCBuffer<TransformCBuffer>("Transform", sizeof(FTransformCBufferData), 0, SHADER_TYPE::VERTEX))
     {
-        LogManager::Instance().Debug("CreateCBuffer<TranformCBuffer> Error");
+        LogManager::Instance().Debug("CreateCBuffer<TransformCBuffer> Error");
         return false;
     }
 

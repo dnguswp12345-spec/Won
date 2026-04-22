@@ -20,7 +20,7 @@ public:
     virtual ~SceneComponent();
 
 protected:
-    Ptr<class TranformCBuffer> _transformCBuffer;
+    Ptr<class TransformCBuffer> _transformCBuffer;
     Weak<SceneComponent> _parent;                 //부모컴포넌트
     std::map<int32, Ptr<SceneComponent>> _childs; //자식컴포넌트 목록
 

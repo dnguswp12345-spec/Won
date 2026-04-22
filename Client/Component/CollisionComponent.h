@@ -32,8 +32,6 @@ protected:
     std::map<std::pair<int32, int32>, eCollisionState> _colliderReactions;
 
 #if _DEBUG
-    //todo : debug collision
-    Ptr<class TranformCBuffer> _transformCBuffer = nullptr;
     Ptr<class ColorCBuffer> _colorCBuffer = nullptr;
     Ptr<class Mesh>         _mesh = nullptr;
     Ptr<class Shader>       _shader = nullptr;

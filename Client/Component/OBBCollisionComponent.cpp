@@ -20,9 +20,6 @@ bool OBBCollisionComponent::Init(int32 id, const std::string& name, Ptr<class Ac
 {
     CollisionComponent::Init(id, name, owner);
 
-#if _DEBUG
-    _mesh = MESH_MANAGER->FindMesh("frameRect");
-#endif // _DEBUG
 
     return true;
 }

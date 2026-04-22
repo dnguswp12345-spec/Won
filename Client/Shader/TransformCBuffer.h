@@ -3,11 +3,11 @@
 #include "CBufferData.h"
 
 
-class TranformCBuffer : public CBuffer
+class TransformCBuffer : public CBuffer
 {
 public:
-    TranformCBuffer();
-    virtual ~TranformCBuffer();
+    TransformCBuffer();
+    virtual ~TransformCBuffer();
 
 private:
     FTransformCBufferData _data;
