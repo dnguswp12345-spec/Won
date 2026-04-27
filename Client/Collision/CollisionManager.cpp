@@ -37,6 +37,9 @@ void CollisionManager::Collision(float deltaTime)
             std::pair<int32, int32> subItKey = subIt.first; // 충돌체 ID
             Ptr<CollisionComponent> subItVal = subIt.second; //충돌컴포넌트(충돌체)
 
+            if (itKey == subItKey)
+                continue;
+
             if (!subItVal->IsEnable())
                 continue;
 

@@ -216,6 +216,7 @@ protected:
         {
             comp->Destroy();
             Delete(comp);
+            return nullptr;
         }
 
         _componentFinder[name] = _componentID;
@@ -232,6 +233,7 @@ protected:
         {
             comp->Destroy();
             Delete(comp);
+            return nullptr;
         }
 
         _componentFinder[name] = _componentID;
