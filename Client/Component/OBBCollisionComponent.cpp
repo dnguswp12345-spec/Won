@@ -50,9 +50,7 @@ void OBBCollisionComponent::Tick(float deltaTime)
 
     _min._x = pos[0]._x;
     _min._y = pos[0]._y;
-
-
-    _min._x = pos[0]._x;
+    _max._x = pos[0]._x;
     _max._y = pos[0]._y;
 
     for (int i = 0; i < 4; ++i)

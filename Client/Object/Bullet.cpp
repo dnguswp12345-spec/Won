@@ -43,7 +43,9 @@ void Bullet::Render(float deltaTime)
 
 void Bullet::Destroy()
 {
-    TimeManager::Instance().RemoveTimer(_timerID);
+    Actor::Destroy();
+    if (_timerID != -1)
+        TimeManager::Instance().RemoveTimer(_timerID);
 }
 
 void Bullet::SetDir(const FVector3D& dir)

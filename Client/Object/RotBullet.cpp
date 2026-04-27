@@ -90,7 +90,9 @@ void RotBullet::Render(float deltaTime)
 
 void RotBullet::Destroy()
 {
-    TimeManager::Instance().RemoveTimer(_timerID);
+    Actor::Destroy();
+    if (_timerID != -1)
+        TimeManager::Instance().RemoveTimer(_timerID);
 }
 
 void RotBullet::SetDir(const FVector3D & dir)

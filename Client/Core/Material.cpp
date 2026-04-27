@@ -39,14 +39,21 @@ void Material::SetSamplerType(eTextureSampleType type)
 
 void Material::AddTexture(Ptr<class Texture> texture, int32 registerNum, int32 shaderBufferType, int32 textureIndex)
 {
+    if (nullptr == texture)
+        return;
+
+    const FTextureInfo* textureInfo = texture->GetTexture(textureIndex);
+    if (nullptr == textureInfo)
+        return;
+
     FMaterialTextureInfo info;
     info._texture = texture;
     info._registerNum = registerNum;
     info._shaderBufferType = shaderBufferType;
     info._textureIndex = textureIndex;
 
-    _buffer->SetTextureWidth(texture->GetTexture(textureIndex)->_width);
-    _buffer->SetTextureHeight(texture->GetTexture(textureIndex)->_height);
+    _buffer->SetTextureWidth(textureInfo->_width);
+    _buffer->SetTextureHeight(textureInfo->_height);
 
     _textures.emplace_back(info);
 }
@@ -57,6 +64,10 @@ void Material::AddTexture(const std::string & name, int32 registerNum, int32 sha
     if (nullptr == texture)
         return;
 
+    const FTextureInfo* textureInfo = texture->GetTexture(textureIndex);
+    if (nullptr == textureInfo)
+        return;
+
     FMaterialTextureInfo info;
     info._texture = texture;
     info._registerNum = registerNum;
@@ -64,8 +75,8 @@ void Material::AddTexture(const std::string & name, int32 registerNum, int32 sha
     info._textureIndex = textureIndex;
     info._name = texture->GetName();
 
-    _buffer->SetTextureWidth(texture->GetTexture(textureIndex)->_width);
-    _buffer->SetTextureHeight(texture->GetTexture(textureIndex)->_height);
+    _buffer->SetTextureWidth(textureInfo->_width);
+    _buffer->SetTextureHeight(textureInfo->_height);
 
     _textures.emplace_back(info);
 }
