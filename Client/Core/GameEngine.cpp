@@ -21,7 +21,7 @@ bool GameEngine::_bIsRun = false;
 
 void GameEngine::Destroy()
 {
-    _world->Destroy();
+    DESTROY(_world)
 
     AssetManager::Instance().Destroy();
     ShaderManager::Instance().Destroy();
@@ -32,7 +32,7 @@ void GameEngine::Destroy()
     ObjectPool::Instance().Destroy();
 #endif
 
-    _input->Destroy();
+    DESTROY(_input)
     InputSystem::Instance().Destroy();
 
 
@@ -48,8 +48,9 @@ bool GameEngine::Init(HINSTANCE inst, const wchar_t* name)
 
     _hInst = inst;
 
-    lstrcpy(_className, name);
-    lstrcpy(_titleName, name);
+    const wchar_t* safeName = (nullptr != name) ? name : L"";
+    lstrcpyn(_className, safeName, _countof(_className));
+    lstrcpyn(_titleName, safeName, _countof(_titleName));
 
     RegisterWindowClass();
 
@@ -60,6 +61,8 @@ bool GameEngine::Init(HINSTANCE inst, const wchar_t* name)
     _hdc = GetDC(_hWnd);
 
     _bIsRun = InitManager();
+    if (!_bIsRun)
+        return false;
 
     _world = New<World>();
     _world->Init("");
