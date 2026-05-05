@@ -36,8 +36,10 @@ bool GameLevel::Init(const std::string& path)
 
 void GameLevel::Tick(float deltaTime)
 {
+	Level::Tick(deltaTime);
 }
 
 void GameLevel::Render(float deltaTime)
 {
+	Level::Render(deltaTime);
 }
