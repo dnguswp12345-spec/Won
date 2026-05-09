@@ -44,6 +44,7 @@ void JudgementActor::Render(float deltaTime)
 
 void JudgementActor::Destroy()
 {
+    Actor::Destroy();
 }
 
 void JudgementActor::OnOverlap(Weak<class CollisionComponent> dest)

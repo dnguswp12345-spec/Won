@@ -43,6 +43,7 @@ void Bullet::Render(float deltaTime)
 
 void Bullet::Destroy()
 {
+    Actor::Destroy();
     TimeManager::Instance().RemoveTimer(_timerID);
 }
 
