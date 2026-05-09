@@ -27,10 +27,10 @@ bool CollisionProfileManager::Init()
         std::make_pair(COLLISION_CHANNEL_PLAYER, COLLISION_RESPONSE_OVERLAP)
     );
     SetProfileResponse("Judge",
-        std::make_pair(COLLISION_CHANNEL_BOSS, COLLISION_RESPONSE_OVERLAP)
+        std::make_pair(COLLISION_CHANNEL_BULLET, COLLISION_RESPONSE_OVERLAP)
     );//판정원이 총알이랑 겹칠때만 사용
     SetProfileResponse("Bullet",
-        std::make_pair(COLLISION_CHANNEL_BOSS, COLLISION_RESPONSE_OVERLAP)
+        std::make_pair(COLLISION_CHANNEL_JUDGE, COLLISION_RESPONSE_OVERLAP)
     );//총알은판정원이랑 겹칠때만사용
 
     return true;

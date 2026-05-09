@@ -90,6 +90,7 @@ void RotBullet::Render(float deltaTime)
 
 void RotBullet::Destroy()
 {
+    Actor::Destroy();
     TimeManager::Instance().RemoveTimer(_timerID);
 }
 
