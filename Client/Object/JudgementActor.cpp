@@ -35,15 +35,17 @@ bool JudgementActor::Init(int32 id, const FVector3D& pos, const FVector3D& scale
 
 void JudgementActor::Tick(float deltaTime)
 {
-
+    Actor::Tick(deltaTime);
 }
 
 void JudgementActor::Render(float deltaTime)
 {
+    Actor::Render(deltaTime);
 }
 
 void JudgementActor::Destroy()
 {
+    Actor::Destroy();
 }
 
 void JudgementActor::OnOverlap(Weak<class CollisionComponent> dest)
