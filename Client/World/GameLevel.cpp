@@ -6,7 +6,8 @@
 
 bool GameLevel::Init(const std::string& path)
 {
-	Level::Init(path);
+	if (!Level::Init(path))
+		return false;
 
 	SpawnActor<CameraActor>(
 		FVector3D(0.f, 0.f, -500.f),//위치
@@ -36,8 +37,10 @@ bool GameLevel::Init(const std::string& path)
 
 void GameLevel::Tick(float deltaTime)
 {
+	Level::Tick(deltaTime);
 }
 
 void GameLevel::Render(float deltaTime)
 {
+	Level::Render(deltaTime);
 }

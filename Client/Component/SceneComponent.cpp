@@ -67,6 +67,13 @@ void SceneComponent::Render(float deltaTime)
 
 void SceneComponent::Destroy()
 {
+    if (_isRender)
+    {
+        Ptr<Actor> owner = GetOwner();
+        if (owner)
+            RenderManager::Instance().RemoveRenderComponent(_renderLayerName, owner->GetActorID(), GetComponentID());
+    }
+
     for (auto& it : _childs)
     {
         DESTROY(it.second)
@@ -75,6 +82,7 @@ void SceneComponent::Destroy()
     }
 
     _childs.clear();
+    Component::Destroy();
 }
 
 void SceneComponent::SetRenderLayer(const std::string& name)

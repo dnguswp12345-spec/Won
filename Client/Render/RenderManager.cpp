@@ -61,7 +61,8 @@ void RenderManager::Tick(float deltaTime)
                 Ptr<SceneComponent> renderComp = Lock<SceneComponent>(subIt->second);
                 if (nullptr == renderComp)
                 {
-                    subIt++;
+                    subIt = layer._finder.erase(subIt);
+                    layer._refreshRenders = true;
                     continue;
                 }
 
@@ -114,8 +115,18 @@ void RenderManager::Render(float deltaTime)
         {
             layer._renders.clear();
 
-            for (auto& [key, weak] : layer._finder)
-                layer._renders.push_back(weak);
+            auto it = layer._finder.begin();
+            while (it != layer._finder.end())
+            {
+                if (nullptr == Lock<SceneComponent>(it->second))
+                {
+                    it = layer._finder.erase(it);
+                    continue;
+                }
+
+                layer._renders.push_back(it->second);
+                ++it;
+            }
 
             layer._refreshRenders = false;
         }
@@ -128,8 +139,12 @@ void RenderManager::Render(float deltaTime)
                     Ptr<SceneComponent> compSrc = Lock<SceneComponent>(src);
                     Ptr<SceneComponent> compDest = Lock<SceneComponent>(dest);
 
-                    if (!compSrc || !compDest)
+                    if (!compSrc && !compDest)
                         return false;
+                    if (!compSrc)
+                        return false;
+                    if (!compDest)
+                        return true;
 
                     return compSrc->GetWorldPosition()._y < compDest->GetWorldPosition()._y;
                 });

@@ -73,17 +73,17 @@ public:
     Ptr<T> SpawnActor(const FVector3D& pos, const FVector3D& scale, const FRotator& rot)
     {
         Ptr<T> actor = New<T>();
+        const int32 actorID = _actorID++;
         
         actor->SetLevel(This<Level>());
 
-        if (!actor->Init(_actorID, pos, scale, rot))
+        if (!actor->Init(actorID, pos, scale, rot))
         {
             DESTROY(actor)
             return nullptr;
         }
 
-        _actors[_actorID] = actor;
-        _actorID++;
+        _actors[actorID] = actor;
 
         return actor;
     }

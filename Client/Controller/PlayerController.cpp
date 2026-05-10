@@ -33,9 +33,11 @@ void PlayerController::Render(float deltaTime)
 
 void PlayerController::Destroy()
 {
-    Controller::Destroy();
+    if (_input)
+        InputSystem::Instance().RemoveInputComponent(GetActorID(), _input->GetComponentID());
 
-    InputSystem::Instance().RemoveInputComponent(GetActorID(), _input->GetComponentID());
+    Controller::Destroy();
+    _input = nullptr;
 }
 
 Ptr<InputComponent> PlayerController::GetInputComponent() const
