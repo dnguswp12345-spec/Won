@@ -14,7 +14,7 @@
 //텍스쳐 정보 가져오기
 const FTextureInfo* Texture::GetTexture(int32 idx) const
 {
-    if (_textureInfos.size() < idx || idx < 0)
+    if (idx < 0 || static_cast<size_t>(idx) >= _textureInfos.size())
         return nullptr;
 
     return &_textureInfos[idx];
@@ -71,6 +71,8 @@ bool Texture::LoadTexture(const std::wstring& fileName)
 void Texture::SetShader(int32 registerNum, int32 shaderBufferType, int32 textureIndex)
 {
     //쉐이더리소스 뷰를 각 쉐이더 단계에 바인딩
+    if (textureIndex < 0 || static_cast<size_t>(textureIndex) >= _textureInfos.size())
+        return;
     
     if (shaderBufferType & SHADER_TYPE::VERTEX)
         Device::Instance().GetContext()->VSSetShaderResources(registerNum, 1, _textureInfos[textureIndex]._srv.GetAddressOf());
@@ -100,6 +102,9 @@ void Texture::Destroy()
 
 bool Texture::CreateResourceView(int32 idx)
 {
+    if (idx < 0 || static_cast<size_t>(idx) >= _textureInfos.size())
+        return false;
+
     if(FAILED(DirectX::CreateShaderResourceView(Device::Instance().GetDevice().Get(), _textureInfos[idx]._image.GetImages(), _textureInfos[idx]._image.GetImageCount(), _textureInfos[idx]._image.GetMetadata(), _textureInfos[idx]._srv.GetAddressOf())))
         return false;
 
