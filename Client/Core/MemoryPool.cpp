@@ -23,15 +23,15 @@ void MemoryPool::Destroy()
     //해당 메모리들을 다시 풀로 되돌려주는 작업을 해야함.
     for (auto& it : _rentals)
     {
-        int index = IndexFromSize(it.second._Size);
-        SegmentPool* pool = Find(index);
-        pool->Return(it.second);
+        Return(it.second);
     }
 
     _rentals.clear();
 
     for (auto* pool : _Pools)
         delete pool;
+
+    _Pools.clear();
 }
 
 FSegment MemoryPool::Rent(int32 size)
@@ -45,6 +45,7 @@ FSegment MemoryPool::Rent(int32 size)
         seg._IsPooled = false;
         seg._Size = size;
 
+        _rentals[seg._Data] = seg;
         return seg;
     }
 
@@ -66,21 +67,25 @@ void MemoryPool::Return(FSegment& seg)
 
     int index = IndexFromSize(seg._Size);
     SegmentPool* pool = Find(index);
+    if (!pool)
+    {
+        delete[] seg._Data;
+        return;
+    }
+
     pool->Return(seg);
 }
 
 void MemoryPool::Return(void* memory)
 {
-    if (_rentals.end() == _rentals.find(memory))
+    auto found = _rentals.find(memory);
+    if (_rentals.end() == found)
     {
-        delete memory;
         return;
     }
 
-    int index = IndexFromSize(_rentals[memory]._Size);
-    SegmentPool* pool = Find(index);
-    pool->Return(_rentals[memory]);
-    _rentals.erase(memory);
+    Return(found->second);
+    _rentals.erase(found);
 }
 
 int MemoryPool::IndexFromSize(int32 size)
