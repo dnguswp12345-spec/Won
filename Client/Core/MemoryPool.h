@@ -28,7 +28,7 @@
 
 class MemoryPool : public Singleton<MemoryPool>
 {
-    DECLARE_SINGLETON(GameEngine)
+    DECLARE_SINGLETON(MemoryPool)
 
 private:
     //메모리 풀이 SegmentPool을 여러개 들고 있다.
