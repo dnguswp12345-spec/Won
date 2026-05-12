@@ -23,9 +23,7 @@ void MemoryPool::Destroy()
     //해당 메모리들을 다시 풀로 되돌려주는 작업을 해야함.
     for (auto& it : _rentals)
     {
-        int index = IndexFromSize(it.second._Size);
-        SegmentPool* pool = Find(index);
-        pool->Return(it.second);
+        Return(it.second);
     }
 
     _rentals.clear();
@@ -38,17 +36,17 @@ FSegment MemoryPool::Rent(int32 size)
 {
     int32 index = IndexFromSize(size);
     SegmentPool* pool = Find(index);
+    FSegment seg;
     if (!pool)
     {
-        FSegment seg;
         seg._Data = new byte[size];
         seg._IsPooled = false;
         seg._Size = size;
-
-        return seg;
     }
-
-    FSegment seg = pool->Rent();
+    else
+    {
+        seg = pool->Rent();
+    }
 
     //대여목록에 세그먼트를 넣어준다.
     _rentals[seg._Data] = seg;
@@ -71,16 +69,15 @@ void MemoryPool::Return(FSegment& seg)
 
 void MemoryPool::Return(void* memory)
 {
-    if (_rentals.end() == _rentals.find(memory))
+    auto it = _rentals.find(memory);
+    if (_rentals.end() == it)
     {
-        delete memory;
         return;
     }
 
-    int index = IndexFromSize(_rentals[memory]._Size);
-    SegmentPool* pool = Find(index);
-    pool->Return(_rentals[memory]);
-    _rentals.erase(memory);
+    FSegment seg = it->second;
+    _rentals.erase(it);
+    Return(seg);
 }
 
 int MemoryPool::IndexFromSize(int32 size)

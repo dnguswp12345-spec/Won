@@ -21,7 +21,13 @@ bool GameEngine::_bIsRun = false;
 
 void GameEngine::Destroy()
 {
-    _world->Destroy();
+    DESTROY(_world);
+
+    RenderManager::Instance().Destroy();
+    CollisionProfileManager::Instance().Destroy();
+    InputSystem::Instance().Destroy();
+    DESTROY(_input);
+    TimeManager::Instance().Destroy();
 
     AssetManager::Instance().Destroy();
     ShaderManager::Instance().Destroy();
@@ -31,10 +37,6 @@ void GameEngine::Destroy()
 #elif defined(_USE_OBJECT_POOL)
     ObjectPool::Instance().Destroy();
 #endif
-
-    _input->Destroy();
-    InputSystem::Instance().Destroy();
-
 
     LogManager::Instance().Destroy();
     DirectoryManager::Instance().Destroy();
