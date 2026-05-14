@@ -14,10 +14,14 @@
 //텍스쳐 정보 가져오기
 const FTextureInfo* Texture::GetTexture(int32 idx) const
 {
-    if (_textureInfos.size() < idx || idx < 0)
+    if (idx < 0)
         return nullptr;
 
-    return &_textureInfos[idx];
+    const size_t textureIndex = static_cast<size_t>(idx);
+    if (textureIndex >= _textureInfos.size())
+        return nullptr;
+
+    return &_textureInfos[textureIndex];
 }
 
 //텍스쳐 불러오기
@@ -71,12 +75,15 @@ bool Texture::LoadTexture(const std::wstring& fileName)
 void Texture::SetShader(int32 registerNum, int32 shaderBufferType, int32 textureIndex)
 {
     //쉐이더리소스 뷰를 각 쉐이더 단계에 바인딩
+    const FTextureInfo* textureInfo = GetTexture(textureIndex);
+    if (nullptr == textureInfo)
+        return;
     
     if (shaderBufferType & SHADER_TYPE::VERTEX)
-        Device::Instance().GetContext()->VSSetShaderResources(registerNum, 1, _textureInfos[textureIndex]._srv.GetAddressOf());
+        Device::Instance().GetContext()->VSSetShaderResources(registerNum, 1, textureInfo->_srv.GetAddressOf());
 
     if (shaderBufferType & SHADER_TYPE::PIXEL)
-        Device::Instance().GetContext()->PSSetShaderResources(registerNum, 1, _textureInfos[textureIndex]._srv.GetAddressOf());
+        Device::Instance().GetContext()->PSSetShaderResources(registerNum, 1, textureInfo->_srv.GetAddressOf());
 }
 
 void Texture::ResetShader(int32 registerNum, int32 shaderBufferType)
